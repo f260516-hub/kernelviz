@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kernelviz: an operating systems lab</title>
+<meta name="description" content="Simulate CPU scheduling, page replacement, disk scheduling and the Banker's algorithm, with Gantt charts and step-by-step tables.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Kernelviz</h1>
+  <p>See how an operating system schedules the CPU, manages memory and moves the disk arm. Every result is checked against the textbook.</p>
+  <nav role="tablist">
+    <button role="tab" data-tab="cpu" aria-selected="true">CPU scheduling</button>
+    <button role="tab" data-tab="mem">Page replacement</button>
+    <button role="tab" data-tab="disk">Disk scheduling</button>
+    <button role="tab" data-tab="bank">Banker's algorithm</button>
+  </nav>
+</header>
+<main>
+  <section id="tab-cpu" class="tab">
+    <div class="panel">
+      <div class="row">
+        <label>Algorithm <select id="cpu-alg"></select></label>
+        <label>Quantum <input id="cpu-q" type="number" min="1" value="2"></label>
+        <label>Context switch cost <input id="cpu-cs" type="number" min="0" value="0"></label>
+        <label>Aging every <input id="cpu-aging" type="number" min="0" value="0"> ticks</label>
+      </div>
+      <table class="edit"><thead><tr><th>Process</th><th>Arrival</th><th>Burst</th><th>Priority</th><th></th></tr></thead><tbody id="procs"></tbody></table>
+      <div class="row"><button id="add-proc">Add process</button><button id="rand-proc">Random set</button></div>
+    </div>
+    <div class="panel">
+      <h2>Gantt chart</h2>
+      <div id="gantt" class="gantt"></div>
+      <div id="cpu-metrics"></div>
+      <h2>All algorithms on this workload</h2>
+      <div id="cpu-compare"></div>
+    </div>
+  </section>
+
+  <section id="tab-mem" class="tab" hidden>
+    <div class="panel">
+      <div class="row">
+        <label>Reference string <input id="mem-refs" size="40" value="7 0 1 2 0 3 0 4 2 3 0 3 2 1 2 0 1 7 0 1"></label>
+        <label>Frames <input id="mem-frames" type="number" min="1" max="10" value="3"></label>
+        <label>Algorithm <select id="mem-alg"></select></label>
+      </div>
+      <div id="mem-summary" class="summary"></div>
+      <div class="scroll"><table id="mem-table" class="steps"></table></div>
+      <h2>Faults for every algorithm and frame count</h2>
+      <div id="mem-compare"></div>
+      <p id="belady" class="muted small"></p>
+    </div>
+  </section>
+
+  <section id="tab-disk" class="tab" hidden>
+    <div class="panel">
+      <div class="row">
+        <label>Requests <input id="disk-q" size="36" value="98 183 37 122 14 124 65 67"></label>
+        <label>Head at <input id="disk-head" type="number" value="53"></label>
+        <label>Cylinders 0 to <input id="disk-max" type="number" value="199"></label>
+        <label>Algorithm <select id="disk-alg"></select></label>
+        <label>SCAN direction <select id="disk-dir"><option value="up">up</option><option value="down">down</option></select></label>
+      </div>
+      <div id="disk-summary" class="summary"></div>
+      <svg id="disk-plot" viewBox="0 0 640 300" role="img" aria-label="Head movement"></svg>
+      <div id="disk-compare"></div>
+    </div>
+  </section>
+
+  <section id="tab-bank" class="tab" hidden>
+    <div class="panel">
+      <p class="muted">One row per process; numbers separated by spaces. This is the classic textbook example with five processes and three resource types.</p>
+      <div class="grid3">
+        <label>Allocation<textarea id="bk-alloc" rows="6">0 1 0
+2 0 0
+3 0 2
+2 1 1
+0 0 2</textarea></label>
+        <label>Maximum<textarea id="bk-max" rows="6">7 5 3
+3 2 2
+9 0 2
+2 2 2
+4 3 3</textarea></label>
+        <label>Available<textarea id="bk-avail" rows="1">3 3 2</textarea></label>
+      </div>
+      <div id="bk-result" class="summary"></div>
+      <div class="row"><label>Process <input id="bk-p" type="number" min="0" value="1"></label><label>requests <input id="bk-req" value="1 0 2"></label><button id="bk-go">Check request</button></div>
+      <p id="bk-req-result" class="summary"></p>
+    </div>
+  </section>
+</main>
+<footer>MIT licensed. <a href="https://github.com/f260516-hub/kernelviz">Source on GitHub</a></footer>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

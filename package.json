@@ -1,0 +1,9 @@
+{
+  "name": "kernelviz",
+  "version": "1.0.0",
+  "description": "Interactive operating systems lab: CPU scheduling, page replacement, disk scheduling and the Banker's algorithm, checked against textbook examples",
+  "type": "module",
+  "scripts": { "test": "node --test" },
+  "license": "MIT",
+  "engines": { "node": ">=20" }
+}
